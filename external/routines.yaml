@@ -1,0 +1,80 @@
+# routines.yaml — autopilot 的基础生理维持规则（零 token，纯外部脚本）
+#
+# 阈值 = 需求百分比（0-100）。某项需求低于阈值 → 触发 actions 里对应的动作；
+# 动作名会经 tuning_map.json 解析成真实 affordance，并自动按 fallbacks 重试。
+# 单个 sim 可在 roster.yaml 的 needs: 里覆盖这里的阈值。
+
+thresholds:
+  hunger: 35
+  bladder: 30
+  hygiene: 30
+  energy: 25
+  fun: 15
+  social: 15
+
+actions:
+  hunger: eat
+  bladder: toilet
+  hygiene: shower
+  energy: sleep
+  fun: watch_tv
+  social: chat
+
+# 动作队列里出现这些关键词 → 认为该需求已经在处理中，不重复推送。
+# 不写也可以：autopilot 会自动用 tuning_map 的动作名 / 别名 / affordance 词根补全。
+busy_keywords:
+  eat: [eat, cook, meal, fridge, stove, snack, dining]
+  toilet: [toilet, pee, bathroom]
+  shower: [shower, bath, wash]
+  sleep: [sleep, nap, bed, doze]
+  watch_tv: [tv, television, watch]
+  chat: [chat, talk, social, joke, flirt]
+
+# 同一个 sim 同一个动作两次自动推送之间的最短秒数
+cooldowns:
+  default: 60
+  eat: 120
+  sleep: 300
+  watch_tv: 90
+
+# 自动托管最多往队列里塞几条（semi 模式队列非空就完全不推）
+max_queue: 2
+
+# 可选：按宿主本地时间（HH:MM，非游戏时间）的作息规则。
+# 命中窗口的动作优先于阈值动作；only_if_below 表示需求百分比高于该值就不执行
+# （例如半夜能量还有 85% 就不强制睡觉）。
+schedule:
+  - after: "22:30"
+    before: "06:30"
+    action: sleep
+    only_if_below: 85
+
+# 可选：决策打分 API。enabled: true 时，当多个动作同时越过阈值，autopilot 会把
+# 小人特征 + 需求 + 人际关系 + 人设 + 最近记忆拼成简报，交给模型在候选动作里挑一个。
+# 地址优先级：本配置 decision.url > 环境变量 S4_DECISION_URL / GEMINI_DECISION_CUSTOM_URL
+#             > 本地文件 external/.decision_url（已 gitignore）。仓库里不写死任何端点。
+# 密钥优先级：环境变量 S4_DECISION_KEY > api_key_file（相对 external/ 的文本文件）。
+# 挂机安全：置信度不足时选概率最高的一项；请求失败时记 decision_error 并随机选一个，
+# 连续失败 max_failures 次后打开 failure_cooldown 秒的熔断，直接随机选、不再等超时。
+decision:
+  enabled: true
+  # url: 留空则从环境变量 S4_DECISION_URL（或 GEMINI_DECISION_CUSTOM_URL）读取
+  api_key_env: S4_DECISION_KEY
+  api_key_file: .decision_key
+  model: gemini-decision-1
+  timeout: 12
+  retries: 1
+  min_confidence: 0.4
+  memory_lines: 8
+  allow_idle: true
+  max_failures: 2
+  failure_cooldown: 60
+
+# 长期记忆（external/memory.py）：把每次动作/事件/关系变化追加到 logs/memory/<sim_id>.jsonl，
+# 并在 logs/memory/<sim_id>.json 里维护画像（特征、重要的人、习惯）与每日总结；
+# 决策简报会带「长期记忆（性格、重要的人、习惯、往日总结）」+「最近的经历」。
+memory:
+  enabled: true
+  digest_interval: 21600   # 每隔 6 小时把当天压缩成一条每日总结（换日时自动总结前一天）
+  recall_lines: 8          # 每次决策最多带多少条长期记忆
+  max_episodes: 1000       # 每个小人最多保留的原始经历条数，超出后丢弃最旧的

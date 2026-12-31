@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "updated": "2026-12-30",
+  "readme": [
+    "Human-friendly action names -> Sims 4 interaction tuning names, used by s4cli.py and autopilot.py.",
+    "affordance: the tuning class name sent to POST /sim/{id}/interact (the bridge also fuzzy-matches substrings).",
+    "target: default object name / object id / sim name when the CLI call does not pass one explicitly.",
+    "fallbacks: tried in order when the bridge answers affordance_not_found (tuning renames after a game patch).",
+    "aliases: extra names accepted by `s4cli do` and by the autopilot rules.",
+    "Agents are encouraged to append entries here while exploring; keep `verified` honest (reference vs guess)."
+  ],
+  "actions": {
+    "eat": {
+      "affordance": "fridge_CookAutonomously",
+      "target": "fridge",
+      "aliases": ["hungry", "cook", "meal", "grab_meal", "吃饭", "饿"],
+      "fallbacks": ["fridge_CookAutonomously_Vegetarian", "fridge_QuickMeal", "eat_quick_meal", "eat"],
+      "need": "hunger",
+      "verified": "affordance confirmed on fridgeHIGH_01 (in-game 2026-12-31): cook starts (CreateTray -> chop -> carry) but aborted at stove_Ico_Transition, no meal object produced - investigate"
+    },
+    "snack": {
+      "affordance": "fridge_GrabSnackAutonomously",
+      "target": "fridge",
+      "aliases": ["grab_snack", "quick_snack", "零食", "拿零食"],
+      "fallbacks": ["fridge_CreateSnackAndConsume_Generic", "fridge_GrabSnack_PieMenu", "fridge_CookAutonomously"],
+      "need": "hunger",
+      "verified": "verified in-game 2026-12-31: hunger 39 -> 73 in ~20s (Food_Eat_Active), then sim washed dishes autonomously"
+    },
+    "quick_meal": {
+      "affordance": "fridge_QuickMeal",
+      "target": "fridge",
+      "aliases": ["fast_food", "快餐"],
+      "fallbacks": ["fridge_CreateSnackAndConsume_Generic", "fridge_GrabSnackAutonomously", "eat_quick_meal"],
+      "need": "hunger",
+      "verified": "fridge_QuickMeal not in fridgeHIGH_01 super_affordances (pie-menu only); fallbacks to snack path"
+    },
+    "sleep": {
+      "affordance": "bed_sleep",
+      "target": "bed",
+      "aliases": ["bed", "sleeping", "睡觉", "睡"],
+      "fallbacks": ["bed_nap", "nap", "sleep"],
+      "need": "energy",
+      "verified": "affordance from TS4-MCP reference (ops/autopilot.py FIXTURES)"
+    },
+    "nap": {
+      "affordance": "bed_nap",
+      "target": "bed",
+      "aliases": ["doze", "小睡"],
+      "fallbacks": ["nap", "bed_sleep"],
+      "need": "energy",
+      "verified": "guess - verify in game"
+    },
+    "toilet": {
+      "affordance": "toilet-use-sitting",
+      "target": "toilet",
+      "aliases": ["pee", "use_toilet", "上厕所", "厕所"],
+      "fallbacks": ["toilet_UseToilet", "use_toilet", "toilet"],
+      "need": "bladder",
+      "verified": "affordance from TS4-MCP reference (ops/autopilot.py FIXTURES)"
+    },
+    "shower": {
+      "affordance": "shower_TakeShower",
+      "target": "shower",
+      "aliases": ["wash", "bath", "洗澡", "沐浴"],
+      "fallbacks": ["shower_TakeQuickShower", "take_shower", "shower"],
+      "need": "hygiene",
+      "verified": "affordance from TS4-MCP reference (ops/autopilot.py FIXTURES)"
+    },
+    "computer": {
+      "affordance": "use_computer",
+      "target": "computer",
+      "aliases": ["use_computer", "pc", "电脑"],
+      "fallbacks": ["computer_Use", "computer"],
+      "need": "fun",
+      "verified": "guess - verify in game"
+    },
+    "watch_tv": {
+      "affordance": "watch_tv",
+      "target": "tv",
+      "aliases": ["tv", "television", "看电视"],
+      "fallbacks": ["tv_Watch", "watch"],
+      "need": "fun",
+      "verified": "guess - verify in game"
+    },
+    "chat": {
+      "affordance": "chat",
+      "target": null,
+      "aliases": ["talk", "socialize", "聊天", "搭话"],
+      "fallbacks": ["social_Chat", "chat_friendly", "sim_Chat"],
+      "need": "social",
+      "verified": "guess - social interactions usually need a sim target_id"
+    },
+    "flirt": {
+      "affordance": "flirt",
+      "target": null,
+      "aliases": ["flirtatious", "调情"],
+      "fallbacks": ["social_Flirt", "romantic_Flirt"],
+      "need": "social",
+      "verified": "guess - needs a sim target_id"
+    },
+    "joke": {
+      "affordance": "joke",
+      "target": null,
+      "aliases": ["tell_joke", "开玩笑"],
+      "fallbacks": ["social_Joke", "joke_IsFunny"],
+      "need": "social",
+      "verified": "guess - needs a sim target_id"
+    },
+    "work": {
+      "affordance": "go_to_work",
+      "target": null,
+      "aliases": ["go_to_work", "job", "上班"],
+      "fallbacks": ["career_GoToWork", "rabbit_hole_go_to_work", "work"],
+      "need": null,
+      "verified": "guess - many builds use a phone/career interaction instead"
+    }
+  }
+}

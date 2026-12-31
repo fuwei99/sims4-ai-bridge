@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1100" viewBox="0 0 1360 1100" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect width="1360" height="1100" fill="#f6f4ef"/>
+<text x="40" y="42" font-size="26" fill="#2b2620" font-weight="bold" text-anchor="start" >吃藕男孩 &amp; 哈喬家 · 人物关系图</text>
+<text x="40" y="64" font-size="12" fill="#7b7367" font-weight="normal" text-anchor="start" >数据来源：游戏内 /exec 实时抓取（sim_info.genealogy + relationship_tracker） · 2026-12-31 17:24</text>
+<path d="M 872 32 L 898 32" fill="none" stroke="#8a7a63" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<text x="904" y="36" font-size="12" fill="#7b7367" font-weight="normal" text-anchor="start" >亲子</text>
+<path d="M 954 32 L 980 32" fill="none" stroke="#8a7a63" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4" opacity="1.0"/>
+<text x="986" y="36" font-size="12" fill="#7b7367" font-weight="normal" text-anchor="start" >同父异母 / 继亲</text>
+<path d="M 1096 28 L 1122 28" fill="none" stroke="#c2185b" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<path d="M 1096 33 L 1122 33" fill="none" stroke="#c2185b" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<text x="1128" y="36" font-size="12" fill="#7b7367" font-weight="normal" text-anchor="start" >夫妻</text>
+<path d="M 1178 32 L 1204 32" fill="none" stroke="#8a7a63" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 4" opacity="1.0"/>
+<text x="1210" y="36" font-size="12" fill="#7b7367" font-weight="normal" text-anchor="start" >共同父母</text>
+<text x="872" y="58" font-size="12" fill="#7b7367" font-weight="normal" text-anchor="start" >实线框 = 当前地段 · 虚线框 = 非当前地段 / 无存档 · 蓝 = 男 · 粉 = 女</text>
+<rect x="24" y="84" width="876" height="556" rx="16" fill="#ffffff" stroke="#e4ded2"/>
+<text x="44" y="112" font-size="17" fill="#2b2620" font-weight="bold" text-anchor="start" >吃藕男孩家</text>
+<text x="140" y="112" font-size="12" fill="#7b7367" font-weight="normal" text-anchor="start" >当前地段同住 5 人（PATRICIO 与四个儿子，外加两个孙辈）</text>
+<rect x="130.0" y="132.0" width="150" height="66" rx="12" fill="#f2f1ee" stroke="#9b968d" stroke-width="1.6" stroke-dasharray="5 3"/>
+<text x="205" y="159" font-size="15" fill="#2b2620" font-weight="bold" text-anchor="middle" >未知家长</text>
+<text x="205" y="181" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="middle" >非当前地段</text>
+<rect x="425.0" y="132.0" width="150" height="66" rx="12" fill="#edf4fc" stroke="#3f6fa8" stroke-width="1.6"/>
+<text x="500" y="159" font-size="12" fill="#2b2620" font-weight="bold" text-anchor="middle" >PATRICIO leonardo</text>
+<text x="500" y="181" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="middle" >成年 · 同住</text>
+<path d="M 280 165 L 425 165" fill="none" stroke="#8a7a63" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 4" opacity="1.0"/>
+<text x="352" y="156" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" >共同父母</text>
+<path d="M 205 198 L 205 258" fill="none" stroke="#8a7a63" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<path d="M 500 198 L 500 258" fill="none" stroke="#8a7a63" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<path d="M 150 258 L 500 258" fill="none" stroke="#8a7a63" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<path d="M 150 258 L 150 302" fill="none" stroke="#8a7a63" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<path d="M 325 258 L 325 302" fill="none" stroke="#8a7a63" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<path d="M 500 258 L 500 302" fill="none" stroke="#8a7a63" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<text x="325" y="250" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" >同父同母</text>
+<path d="M 540 198 C 540 252, 720 228, 720 302" fill="none" stroke="#8a7a63" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4" opacity="1.0"/>
+<text x="650" y="238" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" >同父异母</text>
+<rect x="75.0" y="302.0" width="150" height="66" rx="12" fill="#edf4fc" stroke="#3f6fa8" stroke-width="1.6"/>
+<text x="150" y="329" font-size="15" fill="#2b2620" font-weight="bold" text-anchor="middle" >吃 小</text>
+<text x="150" y="351" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="middle" >青年 · 同住</text>
+<rect x="250.0" y="302.0" width="150" height="66" rx="12" fill="#edf4fc" stroke="#3f6fa8" stroke-width="1.6"/>
+<text x="325" y="329" font-size="15" fill="#2b2620" font-weight="bold" text-anchor="middle" >藕 小</text>
+<text x="325" y="351" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="middle" >青年 · 同住</text>
+<rect x="425.0" y="302.0" width="150" height="66" rx="12" fill="#edf4fc" stroke="#3f6fa8" stroke-width="1.6"/>
+<text x="500" y="329" font-size="15" fill="#2b2620" font-weight="bold" text-anchor="middle" >男孩 小</text>
+<text x="500" y="351" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="middle" >青年 · 同住</text>
+<rect x="645.0" y="302.0" width="150" height="66" rx="12" fill="#edf4fc" stroke="#3f6fa8" stroke-width="1.6"/>
+<text x="720" y="329" font-size="13" fill="#2b2620" font-weight="bold" text-anchor="middle" >www leonardo</text>
+<text x="720" y="351" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="middle" >儿童 · 同住</text>
+<path d="M 500 368 L 500 430" fill="none" stroke="#8a7a63" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<path d="M 400 430 L 600 430" fill="none" stroke="#8a7a63" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<path d="M 400 430 L 400 477" fill="none" stroke="#8a7a63" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<path d="M 600 430 L 600 477" fill="none" stroke="#8a7a63" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<text x="512" y="404" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" >父亲 → 儿子</text>
+<rect x="325.0" y="477.0" width="150" height="66" rx="12" fill="#edf4fc" stroke="#3f6fa8" stroke-width="1.6"/>
+<text x="400" y="504" font-size="15" fill="#2b2620" font-weight="bold" text-anchor="middle" >erzi 小</text>
+<text x="400" y="526" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="middle" >CHILD · 非当前地段</text>
+<rect x="525.0" y="477.0" width="150" height="66" rx="12" fill="#edf4fc" stroke="#3f6fa8" stroke-width="1.6"/>
+<text x="600" y="504" font-size="13" fill="#2b2620" font-weight="bold" text-anchor="middle" >Chris Justin</text>
+<text x="600" y="526" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="middle" >CHILD · 非当前地段</text>
+<text x="44" y="586" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="start" >注：吃小 / 藕小 / 男孩小 是 PATRICIO 与 未知家长 的亲生儿子（同父同母）；www 只有 PATRICIO 一位家长，</text>
+<text x="44" y="604" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="start" >与三位兄弟同父异母。erzi 小、Chris Justin 是 男孩小 的儿子，也是 PATRICIO 的孙辈。</text>
+<rect x="920" y="84" width="416" height="556" rx="16" fill="#ffffff" stroke="#e4ded2"/>
+<text x="940" y="112" font-size="17" fill="#2b2620" font-weight="bold" text-anchor="start" >哈喬家</text>
+<text x="1004" y="112" font-size="12" fill="#7b7367" font-weight="normal" text-anchor="start" >当前地段仅 亞娃 在場</text>
+<rect x="945.0" y="132.0" width="140" height="66" rx="12" fill="#fceef4" stroke="#b8577c" stroke-width="1.6"/>
+<text x="1015" y="159" font-size="15" fill="#2b2620" font-weight="bold" text-anchor="middle" >亞娃 哈喬</text>
+<text x="1015" y="181" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="middle" >成年 · 同住</text>
+<rect x="1185.0" y="132.0" width="140" height="66" rx="12" fill="#edf4fc" stroke="#3f6fa8" stroke-width="1.6"/>
+<text x="1255" y="159" font-size="15" fill="#2b2620" font-weight="bold" text-anchor="middle" >路洽 哈喬</text>
+<text x="1255" y="181" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="middle" >成年 · 同住</text>
+<path d="M 1085 158 L 1185 158" fill="none" stroke="#c2185b" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<path d="M 1085 168 L 1185 168" fill="none" stroke="#c2185b" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<text x="1135" y="190" font-size="10" fill="#c2185b" font-weight="normal" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" >已婚 · 灵魂伴侣</text>
+<path d="M 1015 198 L 1015 262" fill="none" stroke="#8a7a63" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<path d="M 1255 198 L 1255 262" fill="none" stroke="#8a7a63" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<path d="M 1015 262 L 1255 262" fill="none" stroke="#8a7a63" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<path d="M 1015 262 L 1015 307" fill="none" stroke="#8a7a63" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<path d="M 1255 262 L 1255 307" fill="none" stroke="#8a7a63" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<rect x="945.0" y="307.0" width="140" height="66" rx="12" fill="#edf4fc" stroke="#3f6fa8" stroke-width="1.6"/>
+<text x="1015" y="334" font-size="15" fill="#2b2620" font-weight="bold" text-anchor="middle" >諾亞 肯恩</text>
+<text x="1015" y="356" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="middle" >青少年 · 同住</text>
+<rect x="1185.0" y="307.0" width="140" height="66" rx="12" fill="#fceef4" stroke="#b8577c" stroke-width="1.6"/>
+<text x="1255" y="334" font-size="15" fill="#2b2620" font-weight="bold" text-anchor="middle" >靜宜 哈喬</text>
+<text x="1255" y="356" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="middle" >儿童 · 同住</text>
+<path d="M 960 198 C 930 360, 985 508, 1065 518" fill="none" stroke="#8a7a63" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4" opacity="1.0"/>
+<text x="1002" y="440" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" >继子女</text>
+<rect x="1065.0" y="487.0" width="140" height="66" rx="12" fill="#fceef4" stroke="#b8577c" stroke-width="1.6"/>
+<text x="1135" y="514" font-size="15" fill="#2b2620" font-weight="bold" text-anchor="middle" >艾許 哈喬</text>
+<text x="1135" y="536" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="middle" >青少年 · 同住</text>
+<text x="940" y="588" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="start" >亞娃 与 路洽 已婚（灵魂伴侣，友谊 100 / 浪漫 100）；諾亞、靜宜 是两人的孩子；</text>
+<text x="940" y="606" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="start" >艾許 是 亞娃 的继子女（stepchild）。</text>
+<rect x="24" y="660" width="1312" height="420" rx="16" fill="#ffffff" stroke="#e4ded2"/>
+<text x="44" y="690" font-size="17" fill="#2b2620" font-weight="bold" text-anchor="start" >成员关系数值</text>
+<text x="160" y="690" font-size="12" fill="#7b7367" font-weight="normal" text-anchor="start" >友谊 / 浪漫 分数范围 −100..100（两人双向平均）；标签取自游戏关系位（含 WickedWhims 吸引力）</text>
+<rect x="44" y="702" width="836" height="360" rx="12" fill="#fbfaf7" stroke="#ece6da"/>
+<text x="60" y="724" font-size="13" fill="#2b2620" font-weight="bold" text-anchor="start" >吃藕男孩家 · 5 位同住成员</text>
+<text x="60" y="724" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="start" >两人</text>
+<text x="390" y="724" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="start" >友谊</text>
+<text x="478" y="724" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="start" >浪漫</text>
+<text x="568" y="724" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="start" >状态标签</text>
+<text x="60" y="756" font-size="12.5" fill="#2b2620" font-weight="normal" text-anchor="start" >PATRICIO leonardo × 吃 小</text>
+<rect x="390" y="741.0" width="74" height="22" rx="11" fill="#fbe3df"/><text x="427.0" y="756.5" font-size="12" fill="#a8322a" font-weight="bold" text-anchor="middle" >+29.5</text>
+<rect x="478" y="741.0" width="74" height="22" rx="11" fill="#dff0e8"/><text x="515.0" y="756.5" font-size="12" fill="#1f6b52" font-weight="bold" text-anchor="middle" >-17.4</text>
+<text x="568" y="756" font-size="11" fill="#4a443b" font-weight="normal" text-anchor="start" >认识 · 尴尬 · 发生过关系 · 曾恋爱</text>
+<text x="60" y="788" font-size="12.5" fill="#2b2620" font-weight="normal" text-anchor="start" >PATRICIO leonardo × 藕 小</text>
+<rect x="390" y="773.0" width="74" height="22" rx="11" fill="#dff0e8"/><text x="427.0" y="788.5" font-size="12" fill="#1f6b52" font-weight="bold" text-anchor="middle" >-54.5</text>
+<rect x="478" y="773.0" width="74" height="22" rx="11" fill="#fbe3df"/><text x="515.0" y="788.5" font-size="12" fill="#a8322a" font-weight="bold" text-anchor="middle" >+4.2</text>
+<text x="568" y="788" font-size="11" fill="#4a443b" font-weight="normal" text-anchor="start" >不喜欢 · 反感 · 发生过关系 · 已绝交</text>
+<text x="60" y="820" font-size="12.5" fill="#2b2620" font-weight="normal" text-anchor="start" >PATRICIO leonardo × 男孩 小</text>
+<rect x="390" y="805.0" width="74" height="22" rx="11" fill="#fbe3df"/><text x="427.0" y="820.5" font-size="12" fill="#a8322a" font-weight="bold" text-anchor="middle" >+47.4</text>
+<rect x="478" y="805.0" width="74" height="22" rx="11" fill="#fbe3df"/><text x="515.0" y="820.5" font-size="12" fill="#a8322a" font-weight="bold" text-anchor="middle" >+18.4</text>
+<text x="568" y="820" font-size="11" fill="#4a443b" font-weight="normal" text-anchor="start" >朋友 · 暧昧/有好感 · 坠入爱河 · 发生过关系</text>
+<text x="60" y="852" font-size="12.5" fill="#2b2620" font-weight="normal" text-anchor="start" >PATRICIO leonardo × www leonardo</text>
+<rect x="390" y="837.0" width="74" height="22" rx="11" fill="#fbe3df"/><text x="427.0" y="852.5" font-size="12" fill="#a8322a" font-weight="bold" text-anchor="middle" >+50.0</text>
+<rect x="478" y="837.0" width="74" height="22" rx="11" fill="#efede8"/><text x="515.0" y="852.5" font-size="12" fill="#6b655c" font-weight="bold" text-anchor="middle" >0.0</text>
+<text x="568" y="852" font-size="11" fill="#4a443b" font-weight="normal" text-anchor="start" >朋友 · 吸引力很低</text>
+<text x="60" y="884" font-size="12.5" fill="#2b2620" font-weight="normal" text-anchor="start" >吃 小 × 藕 小</text>
+<rect x="390" y="869.0" width="74" height="22" rx="11" fill="#dff0e8"/><text x="427.0" y="884.5" font-size="12" fill="#1f6b52" font-weight="bold" text-anchor="middle" >-55.9</text>
+<rect x="478" y="869.0" width="74" height="22" rx="11" fill="#fbe3df"/><text x="515.0" y="884.5" font-size="12" fill="#a8322a" font-weight="bold" text-anchor="middle" >+0.6</text>
+<text x="568" y="884" font-size="11" fill="#4a443b" font-weight="normal" text-anchor="start" >不喜欢 · 普通 · 发生过关系 · 曾恋爱</text>
+<text x="60" y="916" font-size="12.5" fill="#2b2620" font-weight="normal" text-anchor="start" >吃 小 × 男孩 小</text>
+<rect x="390" y="901.0" width="74" height="22" rx="11" fill="#fbe3df"/><text x="427.0" y="916.5" font-size="12" fill="#a8322a" font-weight="bold" text-anchor="middle" >+34.5</text>
+<rect x="478" y="901.0" width="74" height="22" rx="11" fill="#fbe3df"/><text x="515.0" y="916.5" font-size="12" fill="#a8322a" font-weight="bold" text-anchor="middle" >+23.9</text>
+<text x="568" y="916" font-size="11" fill="#4a443b" font-weight="normal" text-anchor="start" >认识 · 暧昧/有好感 · 最近发生过关系 · 曾恋爱</text>
+<text x="60" y="948" font-size="12.5" fill="#2b2620" font-weight="normal" text-anchor="start" >吃 小 × www leonardo</text>
+<rect x="390" y="933.0" width="74" height="22" rx="11" fill="#fbe3df"/><text x="427.0" y="948.5" font-size="12" fill="#a8322a" font-weight="bold" text-anchor="middle" >+45.0</text>
+<rect x="478" y="933.0" width="74" height="22" rx="11" fill="#efede8"/><text x="515.0" y="948.5" font-size="12" fill="#6b655c" font-weight="bold" text-anchor="middle" >0.0</text>
+<text x="568" y="948" font-size="11" fill="#4a443b" font-weight="normal" text-anchor="start" >朋友 · 吸引力中</text>
+<text x="60" y="980" font-size="12.5" fill="#2b2620" font-weight="normal" text-anchor="start" >藕 小 × 男孩 小</text>
+<rect x="390" y="965.0" width="74" height="22" rx="11" fill="#fbe3df"/><text x="427.0" y="980.5" font-size="12" fill="#a8322a" font-weight="bold" text-anchor="middle" >+25.0</text>
+<rect x="478" y="965.0" width="74" height="22" rx="11" fill="#fbe3df"/><text x="515.0" y="980.5" font-size="12" fill="#a8322a" font-weight="bold" text-anchor="middle" >+23.7</text>
+<text x="568" y="980" font-size="11" fill="#4a443b" font-weight="normal" text-anchor="start" >认识 · 暧昧/有好感 · 最近发生过关系 · 曾恋爱</text>
+<text x="60" y="1012" font-size="12.5" fill="#2b2620" font-weight="normal" text-anchor="start" >藕 小 × www leonardo</text>
+<rect x="390" y="997.0" width="74" height="22" rx="11" fill="#fbe3df"/><text x="427.0" y="1012.5" font-size="12" fill="#a8322a" font-weight="bold" text-anchor="middle" >+44.0</text>
+<rect x="478" y="997.0" width="74" height="22" rx="11" fill="#efede8"/><text x="515.0" y="1012.5" font-size="12" fill="#6b655c" font-weight="bold" text-anchor="middle" >0.0</text>
+<text x="568" y="1012" font-size="11" fill="#4a443b" font-weight="normal" text-anchor="start" >朋友 · 吸引力无</text>
+<text x="60" y="1044" font-size="12.5" fill="#2b2620" font-weight="normal" text-anchor="start" >男孩 小 × www leonardo</text>
+<rect x="390" y="1029.0" width="74" height="22" rx="11" fill="#fbe3df"/><text x="427.0" y="1044.5" font-size="12" fill="#a8322a" font-weight="bold" text-anchor="middle" >+46.4</text>
+<rect x="478" y="1029.0" width="74" height="22" rx="11" fill="#efede8"/><text x="515.0" y="1044.5" font-size="12" fill="#6b655c" font-weight="bold" text-anchor="middle" >0.0</text>
+<text x="568" y="1044" font-size="11" fill="#4a443b" font-weight="normal" text-anchor="start" >朋友 · 吸引力高</text>
+<rect x="900" y="702" width="416" height="360" rx="12" fill="#fbfaf7" stroke="#ece6da"/>
+<text x="916" y="724" font-size="13" fill="#2b2620" font-weight="bold" text-anchor="start" >哈喬家 · 关系</text>
+<text x="916" y="754" font-size="12.5" fill="#2b2620" font-weight="normal" text-anchor="start" >亞娃 哈喬 × 路洽 哈喬</text>
+<rect x="1128" y="739.0" width="70" height="22" rx="11" fill="#fbe3df"/><text x="1163.0" y="754.5" font-size="12" fill="#a8322a" font-weight="bold" text-anchor="middle" >+100.0</text>
+<rect x="1210" y="739.0" width="70" height="22" rx="11" fill="#fbe3df"/><text x="1245.0" y="754.5" font-size="12" fill="#a8322a" font-weight="bold" text-anchor="middle" >+100.0</text>
+<text x="916" y="772" font-size="11.5" fill="#4a443b" font-weight="normal" text-anchor="start" >好朋友 · 灵魂伴侣 · 已婚 · 初吻</text>
+<text x="916" y="808" font-size="12.5" fill="#2b2620" font-weight="normal" text-anchor="start" >亞娃 哈喬 × 諾亞 肯恩</text>
+<rect x="1128" y="793.0" width="70" height="22" rx="11" fill="#fbe3df"/><text x="1163.0" y="808.5" font-size="12" fill="#a8322a" font-weight="bold" text-anchor="middle" >+45.0</text>
+<rect x="1210" y="793.0" width="70" height="22" rx="11" fill="#efede8"/><text x="1245.0" y="808.5" font-size="12" fill="#6b655c" font-weight="bold" text-anchor="middle" >0.0</text>
+<text x="916" y="826" font-size="11.5" fill="#4a443b" font-weight="normal" text-anchor="start" >朋友</text>
+<text x="916" y="862" font-size="12.5" fill="#2b2620" font-weight="normal" text-anchor="start" >亞娃 哈喬 × 靜宜 哈喬</text>
+<rect x="1128" y="847.0" width="70" height="22" rx="11" fill="#fbe3df"/><text x="1163.0" y="862.5" font-size="12" fill="#a8322a" font-weight="bold" text-anchor="middle" >+45.0</text>
+<rect x="1210" y="847.0" width="70" height="22" rx="11" fill="#efede8"/><text x="1245.0" y="862.5" font-size="12" fill="#6b655c" font-weight="bold" text-anchor="middle" >0.0</text>
+<text x="916" y="880" font-size="11.5" fill="#4a443b" font-weight="normal" text-anchor="start" >朋友</text>
+<text x="916" y="916" font-size="12.5" fill="#2b2620" font-weight="normal" text-anchor="start" >亞娃 哈喬 × 艾許 哈喬</text>
+<rect x="1128" y="901.0" width="70" height="22" rx="11" fill="#fbe3df"/><text x="1163.0" y="916.5" font-size="12" fill="#a8322a" font-weight="bold" text-anchor="middle" >+15.0</text>
+<rect x="1210" y="901.0" width="70" height="22" rx="11" fill="#efede8"/><text x="1245.0" y="916.5" font-size="12" fill="#6b655c" font-weight="bold" text-anchor="middle" >0.0</text>
+<text x="916" y="934" font-size="11.5" fill="#4a443b" font-weight="normal" text-anchor="start" >认识</text>
+<text x="916" y="982" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="start" >注：erzi 小、Chris Justin 是 男孩小 的儿子（不在当前地段）：</text>
+<text x="916" y="1000" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="start" >与 PATRICIO、吃小、藕小、男孩小 均为朋友（友谊 33.8–46.4，</text>
+<text x="916" y="1018" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="start" >无浪漫），与 www 为 0。</text>
+<text x="916" y="1036" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="start" >未知家长 sim 680351091058588948 没有 sim_info，名字取不到。</text>
+<text x="916" y="1054" font-size="11" fill="#7b7367" font-weight="normal" text-anchor="start" >分数为游戏内原始值，仅展示当前地段小人认识的成员。</text>
+</svg>

@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+dist/
+build/
+.toolchain/
+*.log
+.pytest_cache/
+
+# runtime artefacts (external/logs keeps only .gitkeep in version control)
+external/logs/*
+!external/logs/.gitkeep
+agents/__pycache__/
+
+# local decision API key / endpoint (never commit)
+external/.decision_key
+external/.decision_url
+
+# third-party reference clones (read-only study material, not part of this project)
+reference/
+
+# local build output / caches
+*.ts4script
+.DS_Store
+Thumbs.db

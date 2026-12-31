@@ -1,0 +1,70 @@
+# roster.yaml — 谁在控制哪个 Sim（多角色隔离的唯一配置源）
+#
+# 每个 Agent 实例只应操作分配给自己的 sim：
+#   S4_ACTIVE_SIM=<sim_id> s4cli.py do eat
+# 或在启动时用 agents/agent_env.py --operator <name> 生成环境变量。
+#
+# 字段说明：
+#   sims[].sim_id      游戏内 sim_id（字符串，避免 YAML 数字歧义）
+#   sims[].name        Sim 姓名（sim_id 失效时的后备匹配，例如新存档里 id 变了）
+#   sims[].operator    操作者：agent-a / agent-b / human ...（用于事件路由与多 Agent 隔离）
+#   sims[].persona     人设文件路径（相对本文件所在目录），供 Agent 作为 system prompt 注入
+#   sims[].autonomy    托管级别：
+#                        full   = autopilot 主动补需求（队列不超过 max_queue）
+#                        semi   = 仅当动作队列完全空闲时 autopilot 才补需求（默认）
+#                        manual = autopilot 只观察、只报事件，绝不推动作（人类/AI 全手动）
+#   sims[].needs       可选，覆盖 routines.yaml 的阈值（百分比 0-100）
+#   sims[].routines    可选，该 sim 专用规则文件（默认 routines.yaml）
+#   sims[].yield_seconds  可选，该 sim 的让位锁时长（秒）
+#
+# 注意：不要把真实的 bridge token 提交进版本库，建议用环境变量 S4BRIDGE_TOKEN。
+
+bridge:
+  url: http://127.0.0.1:8765
+  token: ""
+
+autopilot:
+  poll_seconds: 5          # 轮询间隔（秒）
+  log_dir: logs            # 相对本文件所在目录
+  events:
+    webhook: ""            # 事件回调 URL（也可用环境变量 S4BRIDGE_EVENT_WEBHOOK）；空 = 只写 logs/events.jsonl
+    webhook_timeout: 3
+    notify_in_game: false  # true = 同时用 /notify 在游戏里弹事件提示
+    npc_distance: 2.5      # NPC 贴近判定距离（米）
+    low_funds_below: 500   # 家庭资金低于此值触发 low_funds
+    critical_need_percent: 10
+    cooldown_seconds: 120  # 同类事件重复上报的最小间隔
+
+defaults:
+  autonomy: semi
+  routines: routines.yaml
+  yield_seconds: 45
+  persona: ""
+
+sims:
+  - sim_id: "1001"
+    name: 林小满
+    operator: agent-a
+    persona: personas/lin_xiaoman.md
+    autonomy: full
+    needs:
+      hunger: 40
+      energy: 25
+  - sim_id: "1002"
+    name: 陈阿野
+    operator: agent-b
+    persona: personas/chen_aye.md
+    autonomy: semi
+  - sim_id: "1003"
+    name: 王阿姨
+    operator: human
+    persona: personas/wang_ayi.md
+    autonomy: manual
+  - sim_id: "720875380115243027"
+    name: 吃 小
+    operator: agent-c
+    persona: personas/xiaochi.md
+    autonomy: full
+    needs:
+      hunger: 40
+      energy: 30
