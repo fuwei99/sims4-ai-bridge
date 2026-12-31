@@ -6,7 +6,7 @@
 - **游戏外**：CLI、自动托管守护进程（零 Token 维持生理需求）、多角色隔离启动器、MCP 封装，全部运行在普通 Python（仅标准库）里，改崩了不影响游戏本体。
 - **线程安全**：HTTP 跑在后台守护线程；所有对游戏状态的读写都被塞进 `queue.Queue`，由游戏主线程的实时 Alarm 消费（`s4bridge.tick`），HTTP 线程带超时等待结果。
 
-当前进度：**Phase 1–8 全部完成，193 项自动化测试通过**（见下方「阶段状态」）。
+当前进度：**Phase 1–9 全部完成，205 项自动化测试通过**（见下方「阶段状态」）。
 
 > 需求原文、进度表、参考项目与「下一轮对话提醒」都在 **[docs/SPEC.md](docs/SPEC.md)**；上下文丢失时先读它。接口字段细节在 **[docs/API.md](docs/API.md)**。
 
@@ -35,11 +35,13 @@ sims4-ai-bridge/
 ├── external/                      # ★ 可自由编辑区（Agent 的「手脚」）
 │   ├── s4cli.py                   #   CLI：sims/state/objects/do/cancel/cheat/say/actions，--json
 │   ├── s4shell.py                 #   游戏内 Python 远程 shell/REPL（POST /exec，不重启游戏实时取数）
+│   ├── snapshot.py                #   状态快照：桥 + /exec + 人设 → state/snapshot.{yaml,json}
+│   ├── state/                     #   生成的快照文件（不进版本库，随时重生成）
 │   ├── tuning_map.json            #   动作名 -> affordance / target / fallbacks（Agent 可补充）
 │   ├── autopilot.py               #   生理需求自动托管 + 让位锁 + 事件钩子（零 Token）
 │   ├── routines.yaml              #   托管规则：阈值、动作映射、冷却、作息
 │   ├── roster.yaml                #   sim -> operator / persona / autonomy
-│   ├── personas/                  #   每个角色的人设卡（lin_xiaoman / chen_aye / wang_ayi）
+│   ├── personas/                  #   每个角色的人设卡（林小满/陈阿野/王阿姨 + 吃藕男孩一家五口）
 │   ├── control.py                 #   让位锁读写（s4cli 写、autopilot 读）
 │   ├── simple_yaml.py             #   极简 YAML 子集解析器（不依赖 PyYAML）
 │   └── logs/                      #   运行日志（events.jsonl / autopilot_*.jsonl / yield.json / backups/）
@@ -73,6 +75,7 @@ sims4-ai-bridge/
 | Phase 6 | 特征/人际关系进状态、`external/decision.py` 决策打分 API 客户端、autopilot 多候选择优 | ✅ 已完成（28 项测试） |
 | Phase 7 | 长期记忆（`external/memory.py`：经历/画像/关系变化/每日总结/显著度召回），接入 autopilot、决策简报与 agent 简报 | ✅ 已完成（16 项测试） |
 | Phase 8 | 游戏内 Python shell（`/exec` + `in_game_mod/s4bridge/shell.py` + `external/s4shell.py`）：不重启游戏实时执行/取数，命名空间持久化 | ✅ 已完成（13 项测试） |
+| Phase 9 | 状态快照（`external/snapshot.py`）：一次抓取游戏状态 + 人设写入 `external/state/snapshot.yaml` / `.json`，Agent 读文件即可了解全局 | ✅ 已完成（12 项测试） |
 
 ---
 
@@ -317,7 +320,7 @@ dispatcher.submit(op, payload)  ──►  queue.Queue
 
 ## 已验证 / 待游戏内验证
 
-**已通过自动化测试（193 项）**：
+**已通过自动化测试（205 项）**：
 - Phase 1（36）：HTTP 路由与信封、参数校验（400/405/413）、鉴权 401、未知 Sim 404、未就绪 503、无 tick 时 504、队列满/停机、主线程执行断言、`LiveGameAdapter` 读写、Mock 与真实桥接契约字段一致性、`build_mod.py` 打包/导入/安装/3.7 语法门禁。
 - Phase 2（16）：`/objects` 过滤/半径/limit、`interact` 队列语义（`next/first/last`、运行标记、取消后接替）、全部错误码、新端点契约一致性、交互推送三条路径（`push_super_affordance` → `aop.test_and_execute` → `mixer_aop`）与 422 拒绝原因、取消队列、CLI 各子命令/回退链/退出码/token。
 - Phase 3（36）：YAML 子集解析器、让位锁读写/过期/清理、autopilot 阈值/优先级/冷却/忙碌关键词/`max_queue`/作息窗口/`full|semi|manual`/事件检测与 webhook/日志、CLI 写锁、roster/personas 一致性校验、`agent_env.py`。
@@ -326,5 +329,6 @@ dispatcher.submit(op, payload)  ──►  queue.Queue
 - Phase 7（16）：记忆存储（画像/动作计数/关系新识与 ≥5 分变动/事件重要度）、每日总结幂等与 `maybe_digest` 间隔、显著度+关键词召回与 24h 近期切分、损坏文件容错、经历裁剪、清理与统计、`render_context` 长短期记忆渲染、autopilot 动作/关系变化落盘与长记忆进决策简报、dry-run 不写记忆、agent 简报含长期记忆、CLI。
 - Phase 6（28）：决策客户端参数校验、`x-goog-api-key`/UA、429 退避重试与 4xx 不重试、简报渲染（特征过滤/关系/人设/记忆/跳过 occult 需求）、`choice`/`score`/`noul` 摘要、置信度与 `idle`/`should_act` 判定、autopilot 多候选择优/低置信取最高概率/请求失败随机兜底并记 decision_error/连续失败熔断/轮询异常不致命/单候选不调 API/默认关闭、游戏内 `relationships` 与 `traits` 过滤、决策端点只从环境变量/参数/本地文件读取（源码不写死）。
 - Phase 8（13）：游戏内 Python shell（`/exec`）表达式结果与 stdout 捕获、命名空间持久与 `reset`、语法错误/`SystemExit` 报告、stderr 捕获与 `sys.stdout` 恢复、输出截断、`/exec` 端点校验与往返、`s4shell.py` CLI。
+- Phase 9（12）：YAML 输出器（与 `simple_yaml` 往返一致、多行块标量、超长回退块风格、特殊字符串加引号）、快照采集（household 识别、需求告警只算六项核心动机、关系标签/中文解码与裁剪、`--full`、家谱/WW 统计/进行中实例/最近动画、`/exec` 失败降级、`--no-ww` 不调 `/exec`、双文件落盘、桥不可达返回 2）。
 
 **只能在游戏里验证**：`LiveGameAdapter` 依赖的真实 TS4 API 名称与行为（`sim_info.commodity_tracker.get_all_commodities()`、`sim_info.Buffs`、`sim.get_mood()/get_mood_intensity()`、`sim.queue`/`sim.si_state`、`sim.push_super_affordance`、`interactions.context.InteractionContext`、`interactions.aop.AffordanceObjectPair`、`interaction.cancel(FinishingType.USER_CANCEL, reason)`、`services.get_instance_manager(sims4.resources.Types.INTERACTION)`、`server.pick_info.PickInfo`、`sims4.commands.output` 捕获、`alarms.add_alarm_real_time`、`sim_info.trait_tracker.equipped_traits`、`sim_info.relationship_tracker`/`get_relationship_score(tid, 0|1)`、`services.ui_dialog_service()._active_dialogs`/`dialog_respond(id, rid, client)`/`UiDialogService.dialog_show` 的 `phone_ring_type`）是按 `reference/` 里的 TS4-MCP / Sims4AI 源码交叉核对后写的，不同游戏版本可能有差异。弹窗钩子和 `relationships` 是本轮新加的，**需要重启游戏加载新构建**后验证。进游戏后先看 `%TEMP%\s4bridge.log`，再依次验证 `curl /health`、`curl /sims`、`curl /sim/<id>/state`、`curl /objects`、`curl -X POST /sim/<id>/interact -d '{"affordance":"eat"}'`；有字段为 `null`、缺项或 422 `reasons` 时把日志/返回发我，通常只需要改 `game_api.py` 或 `external/tuning_map.json`。

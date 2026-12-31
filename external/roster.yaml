@@ -68,3 +68,23 @@ sims:
     needs:
       hunger: 40
       energy: 30
+  - sim_id: "563249393756668318"
+    name: PATRICIO leonardo
+    operator: agent-d
+    persona: personas/patricio.md
+    autonomy: full
+  - sim_id: "720875380115243028"
+    name: 男孩 小
+    operator: agent-e
+    persona: personas/nanhaixiao.md
+    autonomy: full
+  - sim_id: "720875380115243026"
+    name: 藕 小
+    operator: agent-f
+    persona: personas/ouxiao.md
+    autonomy: full
+  - sim_id: "1113253592569026891"
+    name: www leonardo
+    operator: agent-g
+    persona: personas/www.md
+    autonomy: full

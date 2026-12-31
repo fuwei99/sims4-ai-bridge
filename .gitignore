@@ -15,6 +15,9 @@ agents/__pycache__/
 external/.decision_key
 external/.decision_url
 
+# generated snapshots (regenerate with external/snapshot.py)
+external/state/
+
 # third-party reference clones (read-only study material, not part of this project)
 reference/
 

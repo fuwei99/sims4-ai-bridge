@@ -5,6 +5,8 @@
 | 文件 | 作用 |
 |---|---|
 | `s4cli.py` | 命令行客户端：`health / sims / state / objects / do / cancel / cheat / say / actions / dialogs / respond`，支持 `--json`、`--base-url`、`--token`、`--sim`、`S4_ACTIVE_SIM`、`S4BRIDGE_URL`；`do` 按 `tuning_map.json` 解析动作并沿 `fallbacks` 重试；`do/cancel` 会写让位锁（`--yield 秒` / `--no-yield`）；`dialogs` 查看/设置弹窗自动应答策略，`respond` 手动应答某个弹窗 |
+| `snapshot.py` | **状态快照**：一次抓取「游戏状态 + 人设」写到 `external/state/snapshot.yaml`（给人/Agent 看）和 `snapshot.json`（给程序读）。内容：`meta`（游戏时间、资金、弹窗、告警）、`roster`（roster.yaml + 人设卡全文）、`sims`（每个家人：需求/心情/职业/志向/技能/特质/偏好/关系中文标签/家谱/当前队列/WickedWhims 统计与伴侣）、`zone_others`、`ww`（进行中实例 + 最近/最常播动画）。`--watch 30` 定时刷新、`--no-ww` 跳过 `/exec`、`--full` 不裁剪关系、`--print` 直接打印。Agent 直接读文件即可，不用再一条条查接口 |
+| `state/` | 快照输出目录（`snapshot.yaml` / `snapshot.json`，运行产物，不进版本库） |
 | `tuning_map.json` | 人类可读动作名 → `affordance` / 默认 `target` / `aliases` / `fallbacks`；带 `verified` 标注哪些来自参考项目、哪些是待验证的猜测。Agent 可随时补充（或通过 MCP 工具 `upsert_tuning_action`） |
 | `s4shell.py` | 游戏内 Python 的远程 shell/REPL：把源码 POST 到游戏内桥的 `/exec`，在主线程执行并返回 `result`（表达式 repr）、`stdout`/`stderr`、`error`（traceback）。命名空间跨调用保留，`--reset` / `:reset` 清空；预置 `adapter`（`LiveGameAdapter`）、`services`、`sims4`、`commands`、`shell`。用法：`s4shell.py "1 + 2"`、`-f probe.py`、`-`（stdin）、无参数进交互 REPL（支持多行块）。用来**不重启游戏**实时试新抓取逻辑 |
 | `autopilot.py` | 零 Token 生理维持守护进程：轮询需求 → 按 `routines.yaml` 阈值/冷却/作息推交互；支持 `full/semi/manual` 三种托管级别、让位锁、事件钩子（`logs/events.jsonl` + 可选 webhook / 游戏内通知）。`routines.yaml` 的 `decision.enabled` 打开后，多个候选动作会交给 `decision.py` 结合特征/人设/记忆择优（`--once`、`--dry-run`、`--json`、`--sim`） |
@@ -26,6 +28,8 @@ export S4BRIDGE_URL=http://127.0.0.1:8765
 python external/s4cli.py state 1001
 python external/s4cli.py do 1001 eat --dry-run
 python external/s4shell.py "adapter.list_sims()[0]['name']"
+python external/snapshot.py            # 刷新 external/state/snapshot.{yaml,json}
+python external/snapshot.py --watch 30 # 每 30 秒刷新一次
 python external/autopilot.py --once --dry-run --json
 python external/control.py show
 ```
